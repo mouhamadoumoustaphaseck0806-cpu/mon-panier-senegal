@@ -1,0 +1,46 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# Build & Dist
+dist/
+build/
+.output/
+
+# Environnement & Secrets
+.env
+.env.local
+.env.production
+*.env
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Prisma / Base de données locale
+prisma/*.db
+prisma/*.db-journal
+*.sqlite
+
+# Couverture de code & caches
+coverage/
+.vitest/
+.cache/
+.vite/
+
+# Éditeur / Système
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

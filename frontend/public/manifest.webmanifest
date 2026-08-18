@@ -1,0 +1,17 @@
+{
+  "name": "Mon Panier Sénégal — ANSD 20 Ans",
+  "short_name": "MonPanierSN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#00853F",
+  "description": "Suivi de l'inflation et simulateur du coût de la vie au Sénégal (ANSD)",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

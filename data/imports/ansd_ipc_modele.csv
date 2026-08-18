@@ -1,0 +1,19 @@
+region_code,categorie_nom,annee,mois,valeur_indice,source
+DKR,Alimentation,2026,1,108.45,ANSD - IHPC Mensuel
+DKR,Logement & Énergie,2026,1,105.12,ANSD - IHPC Mensuel
+DKR,Transport,2026,1,106.80,ANSD - IHPC Mensuel
+DKR,Santé,2026,1,103.90,ANSD - IHPC Mensuel
+DKR,Éducation,2026,1,102.75,ANSD - IHPC Mensuel
+DKR,Autres biens & services,2026,1,104.50,ANSD - IHPC Mensuel
+THS,Alimentation,2026,1,105.20,ANSD - IHPC Mensuel
+THS,Logement & Énergie,2026,1,102.40,ANSD - IHPC Mensuel
+THS,Transport,2026,1,103.80,ANSD - IHPC Mensuel
+THS,Santé,2026,1,101.95,ANSD - IHPC Mensuel
+THS,Éducation,2026,1,101.20,ANSD - IHPC Mensuel
+THS,Autres biens & services,2026,1,102.90,ANSD - IHPC Mensuel
+SLS,Alimentation,2026,1,103.80,ANSD - IHPC Mensuel
+SLS,Logement & Énergie,2026,1,101.10,ANSD - IHPC Mensuel
+SLS,Transport,2026,1,102.30,ANSD - IHPC Mensuel
+SLS,Santé,2026,1,101.40,ANSD - IHPC Mensuel
+SLS,Éducation,2026,1,100.90,ANSD - IHPC Mensuel
+SLS,Autres biens & services,2026,1,101.80,ANSD - IHPC Mensuel

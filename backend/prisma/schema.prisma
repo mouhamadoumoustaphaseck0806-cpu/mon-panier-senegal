@@ -1,0 +1,101 @@
+// ============================================
+// Mon Panier Senegal — Schéma Prisma
+// Provider : PostgreSQL 15
+// ============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Utilisateur {
+  id             Int      @id @default(autoincrement())
+  email          String   @unique
+  motDePasseHash String
+  nom            String
+  regionId       Int
+  region         Region   @relation(fields: [regionId], references: [id])
+  role           Role     @default(USER)
+  createdAt      DateTime @default(now())
+
+  paniers PanierUtilisateur[]
+  alertes Alerte[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Region {
+  id         Int    @id @default(autoincrement())
+  nom        String @unique
+  code       String @unique
+  population Int
+
+  utilisateurs Utilisateur[]
+  prixIndices  PrixIndice[]
+}
+
+model CategorieDepense {
+  id          Int     @id @default(autoincrement())
+  nom         String  @unique
+  description String?
+  icone       String?
+
+  prixIndices  PrixIndice[]
+  lignesPanier LignePanier[]
+  alertes      Alerte[]
+}
+
+model PrixIndice {
+  id          Int              @id @default(autoincrement())
+  categorieId Int
+  categorie   CategorieDepense @relation(fields: [categorieId], references: [id])
+  regionCode  String
+  region      Region           @relation(fields: [regionCode], references: [code])
+  mois        Int
+  annee       Int
+  valeurIndice Float
+  source      String?
+  createdAt   DateTime         @default(now())
+
+  @@index([regionCode, categorieId, annee, mois])
+}
+
+model PanierUtilisateur {
+  id            Int         @id @default(autoincrement())
+  utilisateurId Int
+  utilisateur   Utilisateur @relation(fields: [utilisateurId], references: [id])
+  nomPanier     String
+  createdAt     DateTime    @default(now())
+
+  lignes LignePanier[]
+}
+
+model LignePanier {
+  id              Int               @id @default(autoincrement())
+  panierId        Int
+  panier          PanierUtilisateur @relation(fields: [panierId], references: [id])
+  categorieId     Int
+  categorie       CategorieDepense  @relation(fields: [categorieId], references: [id])
+  quantiteEstimee Float
+  budgetAlloue    Float
+
+  @@index([panierId, categorieId])
+}
+
+model Alerte {
+  id             Int              @id @default(autoincrement())
+  utilisateurId  Int
+  utilisateur    Utilisateur      @relation(fields: [utilisateurId], references: [id])
+  categorieId    Int
+  categorie      CategorieDepense @relation(fields: [categorieId], references: [id])
+  seuilVariation Float
+  actif          Boolean          @default(true)
+
+  @@index([utilisateurId])
+}
